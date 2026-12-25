@@ -121,7 +121,7 @@ The labels locate the claims in [version 1](https://doi.org/10.5281/zenodo.25619
 | C16 | §3, Proposition 3.4 | B3.Recover.direct | Injective coding and the uniform upper bound |
 | C16 | §3, Proposition 3.4 | B3.Recover.inv_mass | Injective coding and the uniform upper bound |
 | C16 | §3, Proposition 3.4 | B3.Recover.key_count | Injective coding and the uniform upper bound |
-| C16 | §3, Proposition 3.4 | B3.Recover.recover | Injective coding and the uniform upper bound |
+| C16 | §3, Proposition 3.4 | B3.Recover.recover_v1 | Injective coding and the uniform upper bound |
 | C16 | §3, Proposition 3.4 | B3.upper_uniform | Injective coding and the uniform upper bound |
 | C16 | §3, Proposition 3.4 | B3.split_uniform | Injective coding and the uniform upper bound |
 | C17 | Theorem 1.1, §3 | B3.divisor_profile | Divisor lower bounds and the uniform estimate |

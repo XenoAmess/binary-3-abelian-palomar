@@ -43,6 +43,9 @@ automation:
 fidelity:
   divergences: >-
     The series identity and minimal denominator are expressed coefficientwise.
+    Recover.recover_v1 applies the published Recover.recover directly.
+    Only internal bounds proofs in the comparison encoder are restated.
+    The two encoders agree by reflexivity.
     Natural subtraction denotes the positive part. The Lean proof includes
     the numerical table. The separate Python cross-checks are experimental
     records and are not premises of the proofs.
@@ -521,7 +524,7 @@ alignment:
       module: Solution
       status: proved
     - source: "§3, Proposition 3.4"
-      lean: B3.Recover.recover
+      lean: B3.Recover.recover_v1
       module: Solution
       status: proved
     - source: "§3, Proposition 3.4"

@@ -119,7 +119,7 @@
     "B3.Recover.direct",
     "B3.Recover.inv_mass",
     "B3.Recover.key_count",
-    "B3.Recover.recover",
+    "B3.Recover.recover_v1",
     "B3.upper_uniform",
     "B3.split_uniform",
     "B3.divisor_profile",
