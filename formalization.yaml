@@ -1,0 +1,606 @@
+version: "v0.4"
+project:
+  name: Counting Binary 3-Abelian Classes of Prescribed Size
+  description: >-
+    Count the classes of binary words of length n containing exactly r words
+    with identical overlapping factor counts through length three. Invert
+    run multiplicities to give uniform estimates and an exact affine tail.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [05A05, 05A15, 68R15]
+sources:
+  - title: Counting Binary 3-Abelian Classes of Prescribed Size
+    type: article
+    id: 10.5281/zenodo.25619533
+    location: https://doi.org/10.5281/zenodo.25619533
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: The Binary3 proof sources are identical to those in the v1 archive.
+status:
+  scope: >-
+    All 19 groups in the v1 statement index. Main estimates apply to r at least
+    two and all natural lengths. The diagonal criterion holds for sufficiently
+    large r. The sharp onset of the affine tail is 4r+6. The hypotheses and
+    types of all 138 targets are stated in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex was used for literature search, derivations, Lean proofs,
+        computational checks, writing and mechanical verification setup.
+        Lean 4.37.1 and Mathlib are pinned in the project.
+  notes: Jin Xu selected the problem, set the scope, guided the writing and analysed the results.
+fidelity:
+  divergences: >-
+    The series identity and minimal denominator are expressed coefficientwise.
+    Natural subtraction denotes the positive part. The Lean proof includes
+    the numerical table. The separate Python cross-checks are experimental
+    records and are not premises of the proofs.
+review:
+  status: agent-reviewed
+  notes: Local compilation, dependency audits and comparison of formal statements by OpenAI Codex.
+alignment:
+  namespace: B3
+  statements:
+    - source: "§2, Lemma 2.1"
+      lean: B3.word_mixed
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.word_inj
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.word_surj
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.word_length
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.same_iff
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.singleton_of_not_mixed
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.Factor.left_sum
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.Factor.right_one
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.Factor.right_two
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.Factor.sufficient
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.Factor.read_eq
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.Factor.reconstruct
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.occ_total
+      module: Solution
+      status: proved
+    - source: "§2, Lemma 2.1"
+      lean: B3.same_length
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.profile_valid
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.fibre_card_all
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.fibre_card
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.classes_eq
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.finite_hit
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.instFiniteProfiles
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.multichoose_empty
+      module: Solution
+      status: proved
+    - source: "§2, Proposition 2.2"
+      lean: B3.finite_profiles
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.interior
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.multi_bound
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.hit_bounds
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.coords
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.caps
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.short
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.boundary_count
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.fixed_zero
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.Boundary.saturated
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.Boundary.table_ok
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.Boundary.table_inj
+      module: Solution
+      status: proved
+    - source: "§4, Lemmas 4.2–4.3"
+      lean: B3.Boundary.table_complete
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1 and §4, Lemma 4.4 (D)"
+      lean: B3.double_count
+      module: Solution
+      status: proved
+    - source: "§4, Lemma 4.4 (S)"
+      lean: B3.single_count
+      module: Solution
+      status: proved
+    - source: "§4, Lemma 4.1, (11)"
+      lean: B3.large_shape
+      module: Solution
+      status: proved
+    - source: "§4, Lemma 4.1, (11)"
+      lean: B3.Large.all_lengths
+      module: Solution
+      status: proved
+    - source: "§4, Lemma 4.1, (11)"
+      lean: B3.large_count
+      module: Solution
+      status: proved
+    - source: "§4, Lemma 4.1, (11)"
+      lean: B3.large_boundary
+      module: Solution
+      status: proved
+    - source: "§4, Lemma 4.1, (11)"
+      lean: B3.Large.low_hit
+      module: Solution
+      status: proved
+    - source: "§4, Lemma 4.1, (11)"
+      lean: B3.Large.high_hit
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.four_parts
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.corrected
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.first_difference
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.tail_step
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.affine
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.formula
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.anchored
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.increment
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, (3)"
+      lean: B3.values
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.sharp
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.threshold
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.wave_six
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.least_step
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.six_step
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.shift_step
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.affine_period_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.exact_step
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.constant_iff
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.period
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.wave_le
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.wave_max
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.wave_shift
+      module: Solution
+      status: proved
+    - source: "Theorem 1.3, §4"
+      lean: B3.quasiperiod
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.last_error
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.diff_wave
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.classify_order
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.minimal_order
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.inhomogeneous
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.constant_converse
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.rational_minimal
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, Proposition 5.1"
+      lean: B3.rational_relation
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, (5)"
+      lean: B3.numerator_coeff
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, (5)"
+      lean: B3.top_coefficient
+      module: Solution
+      status: proved
+    - source: "Theorem 1.4, (5)"
+      lean: B3.denominator
+      module: Solution
+      status: proved
+    - source: "§1, introductory example"
+      lean: B3.example_class
+      module: Solution
+      status: proved
+    - source: "§1, introductory example"
+      lean: B3.example_lengths
+      module: Solution
+      status: proved
+    - source: "§1, introductory example"
+      lean: B3.example_card
+      module: Solution
+      status: proved
+    - source: "§1, introductory example"
+      lean: B3.overlap_example
+      module: Solution
+      status: proved
+    - source: "§1, table for r = 2,…,6"
+      lean: B3.table_anchors
+      module: Solution
+      status: proved
+    - source: "§1, table for r = 2,…,6"
+      lean: B3.rows_of_anchors
+      module: Solution
+      status: proved
+    - source: "§1, table for r = 2,…,6"
+      lean: B3.printed_table
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.root_unique
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.root_exists
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.good_iff
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.first_good
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.first_zero
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.first_inj
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.first_surj
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.no_bonus
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.root_bonus
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.slot_count
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.room
+      module: Solution
+      status: proved
+    - source: "§3, Lemma 3.1"
+      lean: B3.Double.all_lengths
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Fold.power
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Fold.fold_eq
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Fold.small
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Fold.unfold_eq
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Fold.strict
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Fold.inverse
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Fold.pair_lt
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Balance.unique
+      module: Solution
+      status: proved
+    - source: "§3, Lemmas 3.2–3.3"
+      lean: B3.Balance.cross
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.product
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.positive
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.fold_product
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.regular_lt
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.regular
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.extremes
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.flat_frame
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.multi_unique
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.flat
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.plain
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.direct
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.inv_mass
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.key_count
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.Recover.recover
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.upper_uniform
+      module: Solution
+      status: proved
+    - source: "§3, Proposition 3.4"
+      lean: B3.split_uniform
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, §3"
+      lean: B3.divisor_profile
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, §3"
+      lean: B3.short_divisor
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, §3"
+      lean: B3.scale_lower
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, §3"
+      lean: B3.divisor_lower
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, §3"
+      lean: B3.uniform_scale
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, §3"
+      lean: B3.diagonal_lower
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, §3"
+      lean: B3.uniform_count
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, Corollary 1.2, §3"
+      lean: B3.Small.tau_le
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, Corollary 1.2, §3"
+      lean: B3.Small.polynomial
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, Corollary 1.2, §3"
+      lean: B3.Small.divisor_power
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, Corollary 1.2, §3"
+      lean: B3.Small.crude
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, Corollary 1.2, §3"
+      lean: B3.Small.subpower
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, Corollary 1.2, §3"
+      lean: B3.uniform_subpower
+      module: Solution
+      status: proved
+    - source: "Theorem 1.1, Corollary 1.2, §3"
+      lean: B3.diagonal
+      module: Solution
+      status: proved
+    - source: "§4, Corollary 4.5"
+      lean: B3.correction_bounds
+      module: Solution
+      status: proved
+    - source: "§4, Corollary 4.5"
+      lean: B3.intercept_parts
+      module: Solution
+      status: proved
+    - source: "§4, Corollary 4.5"
+      lean: B3.intercept_ordinary
+      module: Solution
+      status: proved
+    - source: "§4, Corollary 4.5"
+      lean: B3.intercept_special
+      module: Solution
+      status: proved
