@@ -16,14 +16,14 @@ classification:
 sources:
   - title: Counting Binary 3-Abelian Classes of Prescribed Size
     type: article
-    id: 10.5281/zenodo.25619533
-    location: https://doi.org/10.5281/zenodo.25619533
+    id: 10.5281/zenodo.25622027
+    location: https://doi.org/10.5281/zenodo.25622027
     relationship: formalizes
     authors: [Jin Xu]
-    note: The Binary3 proof sources are identical to those in the v1 archive.
+    note: The Binary3 proof sources are identical to those in the v2 archive.
 status:
   scope: >-
-    All 19 groups in the v1 statement index. Main estimates apply to r at least
+    All 19 groups in the v2 statement index. Main estimates apply to r at least
     two and all natural lengths. The diagonal criterion holds for sufficiently
     large r. The sharp onset of the affine tail is 4r+6. The hypotheses and
     types of all 142 targets are stated in Challenge.lean.

@@ -1,6 +1,6 @@
 # Statement index
 
-The labels locate the claims in [version 1](https://doi.org/10.5281/zenodo.25619533). See Challenge.lean for assumptions and exact types.
+The labels locate the claims in [version 2](https://doi.org/10.5281/zenodo.25622027). See Challenge.lean for assumptions and exact types.
 
 | Group | Paper | Declaration | Topic |
 |---|---|---|---|
