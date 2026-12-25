@@ -8,6 +8,16 @@ The 32 Binary3 source files and dependency locks are copied from the v1 reproduc
 
 For C16 the comparison uses `B3.Recover.recover_v1`. The original encoder has auxiliary arithmetic proofs with private module names. The comparison encoder gives the same bounds by elementary inequalities. In Solution.lean the equality `encode_v1_eq` is proved by reflexivity, and the wrapper applies the original `B3.Recover.recover` directly with no conversion lemma or additional hypothesis. Every other target retains its original name.
 
-Use Lean 4.37.1. Run `lake exe cache get` and `lake build Solution Challenge`. The solution imports the complete proof. The independent challenge imports only Mathlib. Its deliberate holes specify the 138 statements for Comparator. No proof holes occur in the solution. The workflow runs a full Palomar mechanical preflight. This repository does not assert editorial approval or registration.
+Use Lean 4.37.1. Run `lake exe cache get` and `lake build Solution Challenge`. The solution imports the complete proof. The independent challenge imports only Mathlib. Its deliberate holes specify the 142 statements for Comparator. No proof holes occur in the solution. The workflow runs a full Palomar mechanical preflight. This repository does not assert editorial approval or registration.
 
 Jin Xu selected the problem, set the scope, guided the writing and analysed the results. OpenAI Codex was used for literature search, mathematical derivations, Lean proofs, computational checks, drafting and verification setup. Original proof code is licensed under MIT. The paper and accompanying documentation are available under CC BY 4.0. Third-party dependencies retain their own licenses.
+
+## Additional comparisons for v1
+
+The first 138 entries retain the original verification order. The final four
+make intermediate arguments explicit. In particular, Fold.pair_pos checks
+Lemma 3.2 even when the initial product is one. The narrower Fold.pair_lt
+is sufficient for recovery but does not state this whole range. The other
+entries cover bitwise complement, the run profile of the opening class and
+an integer bound in the diagonal argument. Their proofs are in Solution.lean.
+All 32 archived Binary3 modules remain byte-identical to the preprint sources.

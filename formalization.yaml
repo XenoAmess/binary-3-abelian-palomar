@@ -26,7 +26,7 @@ status:
     All 19 groups in the v1 statement index. Main estimates apply to r at least
     two and all natural lengths. The diagonal criterion holds for sufficiently
     large r. The sharp onset of the affine tail is 4r+6. The hypotheses and
-    types of all 138 targets are stated in Challenge.lean.
+    types of all 142 targets are stated in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -605,5 +605,21 @@ alignment:
       status: proved
     - source: "§4, Corollary 4.5"
       lean: B3.intercept_special
+      module: Solution
+      status: proved
+    - source: "Lemma 3.2"
+      lean: B3.Fold.pair_pos
+      module: Solution
+      status: proved
+    - source: "Lemma 4.1"
+      lean: B3.complement_runs
+      module: Solution
+      status: proved
+    - source: "Section 1 and Proposition 2.2"
+      lean: B3.opening_profile
+      module: Solution
+      status: proved
+    - source: "Corollary 1.2"
+      lean: B3.diagonal_bonus
       module: Solution
       status: proved

@@ -763,3 +763,31 @@ theorem threshold {r N : ℕ} (hr : 2 ≤ r) :
     (∀ n, N ≤ n → classes r (n+6) = classes r n + 6*slope r) ↔ 4*r+6 ≤ N := by sorry
 theorem printed_table : PrintedRows := by sorry
 end B3
+
+namespace B3.Fold
+
+/-- Strict increase on the whole positive support, including a first value of one. -/
+theorem pair_pos {m n d j k : ℕ} (h : m < n) (hnz : 0 < j + k)
+    (hp : 0 < m.choose j * (m+d).choose k) :
+    m.choose j * (m+d).choose k < n.choose j * (n+d).choose k := by sorry
+
+end B3.Fold
+
+namespace B3
+
+theorem complement_runs (q : Runs) :
+    ({q with s := !q.s} : Runs).word = q.word.map Bool.not ∧
+    ({q with s := !q.s} : Runs).profile = {q.profile with s := !q.s} := by sorry
+
+theorem opening_profile :
+    (Runs.mk false true 2 1 [] [0] rfl).word = word000100 ∧
+    (Runs.mk false true 1 2 [] [0] rfl).word = word001000 ∧
+    (Runs.mk false true 2 1 [] [0] rfl).profile = Profile.mk false true 0 true true 0 0 1 0 ∧
+    (Runs.mk false true 1 2 [] [0] rfl).profile = Profile.mk false true 0 true true 0 0 1 0 ∧
+    (Profile.mk false true 0 true true 0 0 1 0).size = 2 ∧
+    Nat.multichoose 2 1 * Nat.multichoose 0 0 = 2 := by sorry
+
+theorem diagonal_bonus {r j : ℕ} {d : Bool} (hr : 2 ≤ r) (h : j*(j+d.toNat)=r) :
+    j*j ≤ r ∧ 2*r ≤ 2*bonus r r + 4*j + 8 ∧ (100 ≤ r → 4*j+8 < r) := by sorry
+
+end B3

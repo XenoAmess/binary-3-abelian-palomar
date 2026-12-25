@@ -139,7 +139,11 @@
     "B3.correction_bounds",
     "B3.intercept_parts",
     "B3.intercept_ordinary",
-    "B3.intercept_special"
+    "B3.intercept_special",
+    "B3.Fold.pair_pos",
+    "B3.complement_runs",
+    "B3.opening_profile",
+    "B3.diagonal_bonus"
   ],
   "permitted_axioms": [
     "propext",

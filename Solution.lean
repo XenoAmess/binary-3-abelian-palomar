@@ -51,3 +51,63 @@ theorem recover_v1 {r n : ℕ} {p q : Profile} (hr : 2 ≤ r) (hp : p.hit r n)
   recover hr hp hq nd h
 
 end B3.Recover
+
+namespace B3.Fold
+
+/-- Strict increase on the whole positive support, including a first value of one. -/
+theorem pair_pos {m n d j k : ℕ} (h : m < n) (hnz : 0 < j + k)
+    (hp : 0 < m.choose j * (m+d).choose k) :
+    m.choose j * (m+d).choose k < n.choose j * (n+d).choose k := by
+  have hj : j ≤ m := by
+    by_contra! he
+    simp [Nat.choose_eq_zero_of_lt he] at hp
+  have hk : k ≤ m + d := by
+    by_contra! he
+    simp [Nat.choose_eq_zero_of_lt he] at hp
+  by_cases a : j = 0
+  · subst j
+    simp only [Nat.choose_zero_right, one_mul]
+    exact strict hk (by omega) (by omega)
+  have lt := Nat.mul_lt_mul_of_pos_right (strict hj (by omega) h) (Nat.choose_pos hk)
+  exact lt.trans_le (Nat.mul_le_mul_left _ (Nat.choose_le_choose k (by omega)))
+
+end B3.Fold
+
+namespace B3
+
+theorem complement_runs (q : Runs) :
+    ({q with s := !q.s} : Runs).word = q.word.map Bool.not ∧
+    ({q with s := !q.s} : Runs).profile = {q.profile with s := !q.s} := by
+  have aux (s : Bool) (xs ys : List ℕ) :
+      inside (!s) xs ys = (inside s xs ys).map Bool.not := by
+    induction xs generalizing ys with
+    | nil => cases ys <;> simp [inside, block]
+    | cons x xs ih =>
+      cases ys with
+      | nil => simp [inside]
+      | cons y ys => simp [inside, ih ys, block]
+  constructor
+  · simp [Runs.word, aux, block, apply_ite Bool.not]
+  · rfl
+
+theorem opening_profile :
+    (Runs.mk false true 2 1 [] [0] rfl).word = word000100 ∧
+    (Runs.mk false true 1 2 [] [0] rfl).word = word001000 ∧
+    (Runs.mk false true 2 1 [] [0] rfl).profile = Profile.mk false true 0 true true 0 0 1 0 ∧
+    (Runs.mk false true 1 2 [] [0] rfl).profile = Profile.mk false true 0 true true 0 0 1 0 ∧
+    (Profile.mk false true 0 true true 0 0 1 0).size = 2 ∧
+    Nat.multichoose 2 1 * Nat.multichoose 0 0 = 2 := by
+  refine ⟨rfl,rfl,rfl,rfl,?_,?_⟩ <;>
+    simp [Profile.size, Profile.x, Profile.y, Profile.u, Nat.multichoose_eq]
+
+theorem diagonal_bonus {r j : ℕ} {d : Bool} (hr : 2 ≤ r) (h : j*(j+d.toNat)=r) :
+    j*j ≤ r ∧ 2*r ≤ 2*bonus r r + 4*j + 8 ∧ (100 ≤ r → 4*j+8 < r) := by
+  have hd : d.toNat ≤ 1 := by cases d <;> decide
+  rw [root_bonus hr h]
+  refine ⟨by nlinarith, by omega, ?_⟩
+  intro hbig
+  by_cases a : j < 8
+  · omega
+  · nlinarith
+
+end B3

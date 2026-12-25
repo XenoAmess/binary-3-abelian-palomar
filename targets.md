@@ -142,3 +142,7 @@ The labels locate the claims in [version 1](https://doi.org/10.5281/zenodo.25619
 | C19 | §4, Corollary 4.5 | B3.intercept_parts | Arithmetic correction to the intercept |
 | C19 | §4, Corollary 4.5 | B3.intercept_ordinary | Arithmetic correction to the intercept |
 | C19 | §4, Corollary 4.5 | B3.intercept_special | Arithmetic correction to the intercept |
+| C15 | Lemma 3.2 | B3.Fold.pair_pos | Strict increase from every positive value |
+| C06 | Lemma 4.1 | B3.complement_runs | Complement on run encodings and their words |
+| C12 | Section 1 and Proposition 2.2 | B3.opening_profile | Run data of the opening example |
+| C18 | Corollary 1.2 | B3.diagonal_bonus | Integer estimate for the exceptional contribution |
